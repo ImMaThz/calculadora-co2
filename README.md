@@ -2,7 +2,7 @@
 
 > Calculadora de emissão de CO₂ para viagens, com fatores brasileiros: compare bicicleta, carro, ônibus e caminhão, veja qual emite menos e estime os créditos de carbono necessários para compensar.
 
-**🔗 Versão publicada:** [LINK](https://htmlpreview.github.io/?https://github.com/ImMaThz/calculadora-co2/blob/main/index.html) 
+**🔗 Versão publicada:** [Acesse o CarbonTrack](https://htmlpreview.github.io/?https://github.com/ImMaThz/calculadora-co2/blob/main/index.html) 
 
 ![Status](https://img.shields.io/badge/status-est%C3%A1vel-16845B) ![HTML5](https://img.shields.io/badge/HTML5-semântico-123C32) ![JS](https://img.shields.io/badge/JavaScript-ES6%2B-123C32) ![Deps](https://img.shields.io/badge/depend%C3%AAncias-0-16845B)
 
