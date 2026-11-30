@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CarbonTrack: calcule e compare, com fatores brasileiros, a emissão estimada de CO₂ da sua viagem de bicicleta, carro, ônibus e caminhão, com estimativa de créditos de carbono para compensação.">
+  <meta name="theme-color" content="#123C32">
+  <title>CarbonTrack — Calculadora de emissão de CO₂ para viagens</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316845B'/%3E%3Cpath d='M22 9c-7 0-12 4-12 10 0 1.5.4 2.8 1 3.8C13 18 16 15 20 13c-3 2.5-5.5 5.5-7 10 1 .6 2.2 1 3.6 1C22 24 24 17 22 9z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculadora">Pular para a calculadora</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="topo">
+    <div class="header__inner container">
+      <a class="logo" href="#topo" aria-label="CarbonTrack, voltar ao início">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M22 9c-7 0-12 4-12 10 0 1.5.4 2.8 1 3.8C13 18 16 15 20 13c-3 2.5-5.5 5.5-7 10 1 .6 2.2 1 3.6 1C22 24 24 17 22 9z" fill="#fff"/></svg>
+        </span>
+        <span class="logo__text">Carbon<strong>Track</strong></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-js="nav-toggle">
+        <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="nav" id="menu-principal" aria-label="Navegação principal" data-js="nav">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#calculadora">Calculadora</a></li>
+          <li><a class="nav__link" href="#resultados">Resultados</a></li>
+          <li><a class="nav__link" href="#compensacao">Compensação</a></li>
+          <li><a class="nav__link" href="#historico">Histórico</a></li>
+          <li><a class="nav__link" href="#metodologia">Metodologia</a></li>
+        </ul>
+        <a class="button button--primary button--small nav__cta" href="#calculadora" data-js="start-cta">Iniciar cálculo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO + FORMULÁRIO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <span class="badge badge--light">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 15l-5-5 1.4-1.4L11 14.2l5.6-5.6L18 10l-7 7z"/></svg>
+            Fatores de emissão documentados
+          </span>
+          <h1 class="hero__title" id="hero-title">Descubra o impacto ambiental da sua viagem.</h1>
+          <p class="hero__subtitle">Compare diferentes meios de transporte e descubra como reduzir sua pegada de carbono.</p>
+          <ul class="hero__stats" aria-label="Destaques da plataforma">
+            <li class="hero__stat"><strong data-js="stat-cities">0</strong><span>cidades cadastradas</span></li>
+            <li class="hero__stat"><strong data-js="stat-routes">0</strong><span>rotas simuladas</span></li>
+            <li class="hero__stat"><strong>4</strong><span>meios comparados</span></li>
+          </ul>
+        </div>
+
+        <div class="card form-card" id="calculadora">
+          <div class="form-card__header">
+            <h2 class="form-card__title">Planeje sua viagem</h2>
+            <p class="form-card__hint">Escolha uma rota cadastrada ou informe a distância manualmente.</p>
+          </div>
+
+          <form class="trip-form" data-js="trip-form" novalidate>
+            <div class="trip-form__cities">
+              <!-- Origem -->
+              <div class="field field--autocomplete" data-js="field-origin">
+                <label class="field__label" for="origin">Origem</label>
+                <div class="field__control">
+                  <svg class="field__icon icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+                  <input class="field__input" id="origin" name="origin" type="text" autocomplete="off" placeholder="Ex.: Curitiba - PR"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="origin-list" aria-describedby="origin-error">
+                  <ul class="autocomplete" id="origin-list" role="listbox" aria-label="Sugestões de origem" hidden></ul>
+                </div>
+                <p class="field__error" id="origin-error" aria-live="polite"></p>
+              </div>
+
+              <button class="swap-button" type="button" data-js="swap" aria-label="Inverter origem e destino" title="Inverter origem e destino">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l-4 4 4 4V9h10V7H7V4zm10 16l4-4-4-4v3H7v2h10v3z"/></svg>
+              </button>
+
+              <!-- Destino -->
+              <div class="field field--autocomplete" data-js="field-destination">
+                <label class="field__label" for="destination">Destino</label>
+                <div class="field__control">
+                  <svg class="field__icon icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/></svg>
+                  <input class="field__input" id="destination" name="destination" type="text" autocomplete="off" placeholder="Ex.: São Paulo - SP"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destination-list" aria-describedby="destination-error">
+                  <ul class="autocomplete" id="destination-list" role="listbox" aria-label="Sugestões de destino" hidden></ul>
+                </div>
+                <p class="field__error" id="destination-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="route-status" data-js="route-status" data-state="idle" aria-live="polite">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 100 20 10 10 0 000-20z"/></svg>
+              <span data-js="route-status-text">Selecione origem e destino para consultar a distância.</span>
+            </div>
+
+            <!-- Distância manual -->
+            <div class="manual">
+              <label class="switch">
+                <input class="switch__input" type="checkbox" data-js="manual-toggle" aria-controls="manual-distance">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+                <span class="switch__label">Informar distância manualmente</span>
+              </label>
+              <div class="field field--inline" data-js="manual-field">
+                <label class="field__label sr-only" for="manual-distance">Distância em quilômetros</label>
+                <div class="field__control field__control--suffix">
+                  <input class="field__input" id="manual-distance" name="manualDistance" type="number" inputmode="decimal" min="1" max="20000" step="0.1"
+                    placeholder="Distância" disabled aria-describedby="manual-distance-error">
+                  <span class="field__suffix">km</span>
+                </div>
+                <p class="field__error" id="manual-distance-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Premissas -->
+            <details class="assumptions">
+              <summary class="assumptions__summary">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+                Premissas da simulação
+              </summary>
+              <div class="assumptions__grid">
+                <div class="field">
+                  <label class="field__label" for="travelers">Número de viajantes</label>
+                  <input class="field__input" id="travelers" name="travelers" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" aria-describedby="travelers-help travelers-error">
+                  <p class="field__help" id="travelers-help">Carro comporta até 5 pessoas; acima disso, mais carros são considerados.</p>
+                  <p class="field__error" id="travelers-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="bus-occupancy">Passageiros no ônibus</label>
+                  <input class="field__input" id="bus-occupancy" name="busOccupancy" type="number" inputmode="numeric" min="1" max="44" step="1" value="30" aria-describedby="bus-occupancy-help bus-occupancy-error">
+                  <p class="field__help" id="bus-occupancy-help">Ocupação do ônibus rodoviário (44 poltronas). Mais passageiros = menos CO₂ por pessoa.</p>
+                  <p class="field__error" id="bus-occupancy-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="payload">Carga do caminhão (t)</label>
+                  <input class="field__input" id="payload" name="payload" type="number" inputmode="decimal" min="0.5" max="60" step="0.5" value="15" aria-describedby="payload-help payload-error">
+                  <p class="field__help" id="payload-help">Usada para estimar a emissão por tonelada transportada.</p>
+                  <p class="field__error" id="payload-error" aria-live="polite"></p>
+                </div>
+              </div>
+            </details>
+
+            <button class="button button--primary button--block" type="submit" data-js="submit">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+              <span>Calcular emissões</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADOS ===================== -->
+    <section class="section" id="resultados" aria-labelledby="results-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">Comparação</span>
+          <h2 class="section__title" id="results-title">Resultados da viagem</h2>
+          <p class="section__subtitle" data-js="results-summary">Faça um cálculo para ver a comparação entre os meios de transporte.</p>
+        </header>
+
+        <div class="empty-state" data-js="results-empty">
+          <svg class="empty-state__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-6h2v14H7zm4 3h2v11h-2zm4-7h2v18h-2zm4 9h2v9h-2z"/></svg>
+          <p>Nenhum cálculo ainda. Informe origem e destino acima e clique em <strong>Calcular emissões</strong>.</p>
+          <a class="button button--ghost" href="#calculadora">Ir para a calculadora</a>
+        </div>
+
+        <div class="results" data-js="results" hidden>
+          <dl class="trip-summary" data-js="trip-summary"></dl>
+
+          <div class="transport-grid" data-js="transport-grid" role="radiogroup" aria-label="Escolha o meio de transporte para compensação e histórico"></div>
+
+          <div class="results__lower">
+            <div class="card chart-card">
+              <div class="chart-card__header">
+                <h3 class="card__title">Emissão total estimada no trajeto</h3>
+                <span class="chart-card__unit">kg CO₂ fóssil</span>
+              </div>
+              <div class="bar-chart" data-js="chart" role="img" aria-label="Gráfico de barras comparando emissões"></div>
+              <p class="chart-card__note">Barra hachurada: caminhão de carga, com unidade funcional diferente (toneladas transportadas, não passageiros).</p>
+            </div>
+
+            <div class="card insight-card" data-js="insight" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPENSAÇÃO ===================== -->
+    <section class="section section--tinted" id="compensacao" aria-labelledby="credits-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">Créditos de carbono</span>
+          <h2 class="section__title" id="credits-title">Compensação ambiental</h2>
+          <p class="section__subtitle">Premissa: 1 crédito de carbono = 1 tonelada de CO₂ equivalente (t CO₂e).</p>
+        </header>
+
+        <div class="credits">
+          <div class="card credits__panel">
+            <div class="field">
+              <span class="field__label" id="selected-transport-label">Meio de transporte selecionado</span>
+              <p class="credits__selected" data-js="credits-selected" aria-labelledby="selected-transport-label">—</p>
+              <p class="field__help">Troque a seleção clicando em um dos cards de resultado.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="credit-price">Preço por crédito (R$)</label>
+              <div class="field__control field__control--prefix">
+                <span class="field__prefix">R$</span>
+                <input class="field__input" id="credit-price" type="number" inputmode="decimal" min="0" max="10000" step="0.01" value="50" aria-describedby="credit-price-help credit-price-error">
+              </div>
+              <p class="field__help" id="credit-price-help">Valor ilustrativo e editável. Preços reais variam conforme projeto e certificadora.</p>
+              <p class="field__error" id="credit-price-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="credits__metrics">
+            <div class="metric card">
+              <span class="metric__label">Emissão a compensar</span>
+              <strong class="metric__value" data-js="credits-tonnes">—</strong>
+              <span class="metric__detail" data-js="credits-kg">Faça um cálculo primeiro</span>
+            </div>
+            <div class="metric card">
+              <span class="metric__label">Créditos necessários</span>
+              <strong class="metric__value" data-js="credits-count">—</strong>
+              <span class="metric__detail" data-js="credits-exact">Arredondado para cima</span>
+            </div>
+            <div class="metric card metric--highlight">
+              <span class="metric__label">Custo estimado</span>
+              <strong class="metric__value" data-js="credits-cost">—</strong>
+              <span class="metric__detail" data-js="credits-proportional">—</span>
+            </div>
+          </div>
+
+          <div class="card credits__info">
+            <h3 class="card__title">Como funciona a compensação?</h3>
+            <ol class="steps">
+              <li>Calculamos a emissão estimada do meio de transporte escolhido, em kg de CO₂ fóssil (na prática, uma aproximação do CO₂e, já que CH₄ e N₂O são pequenos no transporte).</li>
+              <li>Convertemos para toneladas (1 t = 1.000 kg). Cada crédito de carbono representa 1 t CO₂e evitada ou removida por um projeto certificado.</li>
+              <li>Como créditos são vendidos em unidades inteiras, a quantidade é arredondada para cima e multiplicada pelo preço informado.</li>
+            </ol>
+            <p class="disclaimer" role="note">
+              <strong>Importante:</strong> esta é uma estimativa educativa. Ela não representa a compra efetiva de créditos nem garante compensação ambiental. Antes de comprar, verifique a certificação (ex.: Verra, Gold Standard), adicionalidade e permanência do projeto. Reduzir emissões vem antes de compensar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HISTÓRICO ===================== -->
+    <section class="section" id="historico" aria-labelledby="history-title">
+      <div class="container">
+        <header class="section__header section__header--row">
+          <div>
+            <span class="section__eyebrow">Seus cálculos</span>
+            <h2 class="section__title" id="history-title">Histórico</h2>
+            <p class="section__subtitle">Os últimos cálculos ficam salvos apenas neste navegador.</p>
+          </div>
+          <button class="button button--danger-ghost" type="button" data-js="history-clear" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+            Limpar histórico
+          </button>
+        </header>
+
+        <div class="card history">
+          <div class="history__empty" data-js="history-empty">
+            <p>Nenhum cálculo salvo ainda.</p>
+          </div>
+          <div class="history__table-wrap" data-js="history-wrap" hidden>
+            <table class="history__table">
+              <caption class="sr-only">Histórico de cálculos de emissão</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Origem</th>
+                  <th scope="col">Destino</th>
+                  <th scope="col">Distância</th>
+                  <th scope="col">Transporte</th>
+                  <th scope="col">Emissão</th>
+                  <th scope="col"><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody data-js="history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== METODOLOGIA ===================== -->
+    <section class="section section--tinted" id="metodologia" aria-labelledby="method-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">Transparência</span>
+          <h2 class="section__title" id="method-title">Metodologia e premissas</h2>
+          <p class="section__subtitle"><strong>Emissão (kg CO₂) = Distância (km) × Fator de emissão</strong>, com fator = CO₂ fóssil por litro ÷ consumo (km/L). Base brasileira: gasolina C (E30) e diesel B15. Todos os valores são estimativas, não medições.</p>
+        </header>
+
+        <div class="method">
+          <div class="card method__table-card">
+            <div class="table-scroll">
+              <table class="method__table">
+                <caption class="sr-only">Fatores de emissão utilizados</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Transporte</th>
+                    <th scope="col">Fator</th>
+                    <th scope="col">Combustível e consumo</th>
+                    <th scope="col">Fonte e premissa</th>
+                  </tr>
+                </thead>
+                <tbody data-js="method-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <ul class="method__notes">
+            <li class="card method__note"><strong>Por passageiro × total do veículo.</strong> Carro e ônibus emitem o mesmo por km independentemente de quantas pessoas levam; a emissão por pessoa é a do veículo dividida pelos ocupantes.</li>
+            <li class="card method__note"><strong>Caminhão é carga.</strong> Ele transporta toneladas, não pessoas. Mostramos a emissão da viagem do veículo e por tonelada apenas como referência; não entra na escolha do “menor emissor”.</li>
+            <li class="card method__note"><strong>CO₂ fóssil × biogênico.</strong> O etanol anidro (30% da gasolina C) e o biodiesel (15% do diesel B) geram CO₂ biogênico, que o Programa Brasileiro GHG Protocol relata à parte. Por isso só o CO₂ fóssil é somado.</li>
+            <li class="card method__note"><strong>Escopo.</strong> Combustão direta (tanque-à-roda), apenas CO₂. Não inclui CH₄, N₂O, produção do combustível, fabricação de veículos nem infraestrutura.</li>
+            <li class="card method__note"><strong>Etanol hidratado.</strong> Carros abastecidos só com etanol não estão modelados: no escapamento o CO₂ seria quase todo biogênico, e uma comparação justa exigiria análise do poço à roda.</li>
+            <li class="card method__note"><strong>Distâncias simuladas.</strong> As rotas são estimativas rodoviárias aproximadas, não dados de navegação em tempo real.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-js="year"></span> CarbonTrack · Desenvolvido por Matheus Candido. Estimativas para fins educativos.</p>
+      <p>Fatores: Programa Brasileiro GHG Protocol (FGVces), ONTL/Infra S.A. e MME (E30/B15).</p>
+    </div>
+  </footer>
+
+  <div class="toast-region" data-js="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Ordem de carregamento: dependências primeiro. Scripts clássicos com
+       "defer" funcionam no GitHub Pages e também abrindo o arquivo localmente. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/routes.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
